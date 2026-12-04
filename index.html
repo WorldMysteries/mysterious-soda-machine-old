@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таинственный автомат с газировкой в Капитол-Хилл — история, карта и городские легенды</title>
+<meta name="description" content="История автомата Coca-Cola на улице E John Street в Сиэтле: двадцать лет кнопок «? mystery ?», исчезновение в 2018 году, интерактивная карта места и городские легенды.">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:title" content="Таинственный автомат с газировкой в Капитол-Хилл">
+<meta property="og:description" content="Два десятилетия на тротуаре Сиэтла стоял автомат, который никто не наполнял на глазах. Летом 2018 года он исчез, оставив записку «Ушёл на прогулку».">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e8262f'/%3E%3Crect x='6' y='5' width='20' height='6' rx='1.5' fill='%23fff'/%3E%3Ctext x='16' y='26' font-size='14' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E?%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   Переменные и база
+   ========================================================= */
+:root{
+  --bg:#0b0d10;
+  --bg-2:#0e1116;
+  --panel:#13181e;
+  --line:rgba(255,255,255,.09);
+  --ink:#ece6dc;
+  --soft:#c6ccd3;
+  --muted:#8f98a3;
+  --red:#e8262f;
+  --red-hi:#ff3a44;
+  --amber:#f0b23c;
+  --green:#5fae8b;
+  --blue:#5aa7d6;
+  --paper:#efe7d6;
+  --paper-ink:#1d1b18;
+  --font-d:'Oswald','Arial Narrow',Impact,sans-serif;
+  --font-b:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-m:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+  --font-h:'Caveat','Segoe Script','Brush Script MT',cursive;
+  --maxw:1200px;
+  --pad:clamp(16px,4vw,40px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:400 17px/1.65 var(--font-b);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:clip;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ol,ul,dl,dd,figure,blockquote{margin:0}
+ol,ul{padding:0;list-style:none}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* лёгкое зерно поверх страницы */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .8 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.wrap{width:min(var(--maxw),100% - 2*var(--pad));margin-inline:auto}
+section{padding-block:clamp(64px,9vw,124px)}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--red);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none}
+.skip:focus{left:8px}
+
+/* =========================================================
+   Общие элементы
+   ========================================================= */
+.kicker{display:flex;align-items:center;gap:12px;font:500 12px/1.3 var(--font-m);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.kicker::before{content:"";flex:none;width:9px;height:9px;background:var(--red);box-shadow:0 0 14px var(--red)}
+.kicker--amber::before{background:var(--amber);box-shadow:0 0 14px var(--amber)}
+h2{font:600 clamp(30px,4.3vw,58px)/1.03 var(--font-d);text-transform:uppercase;letter-spacing:.005em;margin-top:18px;text-wrap:balance}
+.sec-lead{margin-top:20px;max-width:64ch;color:var(--soft);font-size:clamp(17px,1.3vw,20px);text-wrap:pretty}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font:500 13px/1 var(--font-m);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.btn--primary{background:var(--red);color:#fff;box-shadow:0 12px 34px rgba(232,38,47,.34)}
+.btn--primary:hover{background:var(--red-hi);transform:translateY(-2px)}
+.btn--ghost{border:1px solid rgba(255,255,255,.24);color:var(--ink)}
+.btn--ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+
+/* =========================================================
+   Шапка
+   ========================================================= */
+.site{position:sticky;top:0;z-index:50;background:rgba(11,13,16,.74);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+.site__in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:500 12px/1 var(--font-m);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.brand svg{width:22px;height:22px;flex:none}
+.brand b{color:var(--red-hi);font-weight:500}
+.nav{display:flex;gap:clamp(12px,2.4vw,34px)}
+.nav a{position:relative;padding:8px 0;font:500 12px/1 var(--font-m);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted);white-space:nowrap;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+
+/* =========================================================
+   Первый экран
+   ========================================================= */
+.hero{
+  position:relative;padding-block:clamp(28px,5vw,56px) clamp(48px,7vw,88px);
+  background:
+    radial-gradient(58% 70% at 76% 42%,rgba(232,38,47,.17),transparent 62%),
+    radial-gradient(50% 60% at 6% 0%,rgba(86,132,160,.13),transparent 60%),
+    linear-gradient(180deg,#0b0d10,#0b0d10 70%,#0d1014);
+}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:calc(100svh - 64px - clamp(76px,12vw,144px))}
+.hero__title{font:700 clamp(42px,6.6vw,98px)/.96 var(--font-d);text-transform:uppercase;letter-spacing:.005em;margin-top:20px}
+.hero__title span{display:block}
+.hero__title .t1{color:var(--red-hi)}
+.hero__title .t3{font-weight:500;color:#d7dbe0}
+.hero__title .place{font:500 clamp(14px,1.45vw,19px)/1.3 var(--font-m);letter-spacing:.16em;color:var(--amber);margin-top:clamp(16px,2.2vw,26px)}
+.hero__lead{margin-top:22px;max-width:56ch;font-size:clamp(17px,1.35vw,20px);color:var(--soft);text-wrap:pretty}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:14px 34px;margin-top:clamp(28px,4vw,48px);padding-top:22px;border-top:1px solid var(--line)}
+.stats dt{font:600 clamp(22px,2.2vw,30px)/1 var(--font-d);letter-spacing:.01em;white-space:nowrap}
+.stats dd{margin-top:7px;font:400 11px/1.35 var(--font-m);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);max-width:17ch}
+
+.hero__scene{justify-self:center;width:min(100%,520px)}
+.vendform{position:relative;margin:0}
+
+/* --- сцена: стена, фонарь, будка, перила, тротуар --- */
+.scene{position:relative;aspect-ratio:640/780;container-type:inline-size;isolation:isolate;border-radius:18px;overflow:hidden;background:#0c0f13;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px var(--line)}
+.scene__art,.scene__rain{position:absolute;inset:0;width:100%;height:100%}
+.scene__rain{pointer-events:none;z-index:5}
+.scene__art .sign{font:500 10.5px var(--font-m);letter-spacing:1.4px;fill:#f0b23c}
+.scene__art .phone{font:500 11px var(--font-m);letter-spacing:3px;fill:#9fd0e6}
+.scene__art .cone{mix-blend-mode:screen}
+.scene__art .halo{animation:halo 5s ease-in-out infinite;transform-origin:320px 410px}
+@keyframes halo{50%{opacity:.7}}
+.rainfall--a{animation:rainfallA 1.05s linear infinite}
+.rainfall--b{animation:rainfallB 1.7s linear infinite}
+@keyframes rainfallA{to{transform:translateY(280px)}}
+@keyframes rainfallB{to{transform:translateY(360px)}}
+
+/* --- автомат (CSS-арт, размеры в cqw от ширины автомата) --- */
+.vend{position:absolute;left:29%;bottom:16.6%;width:42%;z-index:3;container-type:inline-size}
+.vend::after{content:"";position:absolute;left:4%;right:4%;bottom:-4%;height:8%;background:radial-gradient(ellipse at center,rgba(0,0,0,.8),transparent 68%)}
+.vend__cab{position:relative;aspect-ratio:100/172;border-radius:4cqw 4cqw 1.6cqw 1.6cqw;background:linear-gradient(90deg,#6d0b10 0,#b9151d 5%,#dc222b 13%,#cf1b23 84%,#96101a 95%,#5a080c 100%);box-shadow:0 0 0 .7cqw #1f0406,0 3cqw 6cqw rgba(0,0,0,.65),inset 0 1cqw 0 rgba(255,255,255,.18)}
+.vend__head{position:absolute;left:7%;right:7%;top:3.6%;height:15%;display:grid;place-items:center;overflow:hidden;border-radius:1.6cqw;background:radial-gradient(120% 150% at 50% 25%,#fffdf5 0%,#f5edda 55%,#d6cab0 100%);box-shadow:0 0 4.5cqw rgba(255,244,214,.55),inset 0 0 1.4cqw rgba(120,90,40,.4);animation:flick 9s linear infinite}
+.vend__head span{font:italic 700 8.4cqw/1 Georgia,'Times New Roman',serif;color:#d0161f;letter-spacing:-.02em;transform:rotate(-3deg)}
+@keyframes flick{0%,100%{opacity:1}41%{opacity:1}42%{opacity:.7}43%{opacity:1}71%{opacity:.92}72%{opacity:.58}73.5%{opacity:1}}
+.vend__ctrl{position:absolute;left:7%;right:7%;top:21.4%;height:17%;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2.6cqw;padding:2cqw 2.8cqw;border-radius:1.3cqw;background:linear-gradient(#1c1c1f,#0c0c0d);box-shadow:inset 0 .5cqw 1cqw rgba(255,255,255,.07),0 .6cqw 0 rgba(0,0,0,.5)}
+.vend__coin{width:8.5cqw;height:11cqw;display:grid;place-items:center;border-radius:1cqw;background:linear-gradient(135deg,#a4aaaf,#555b61 55%,#2c3136);box-shadow:inset 0 0 0 .4cqw rgba(255,255,255,.18)}
+.vend__coin i{width:1.5cqw;height:6.4cqw;border-radius:1cqw;background:#050506}
+.vend__btns{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5cqw 1.4cqw}
+.vb{display:grid;place-items:center;height:6.1cqw;border-radius:1.1cqw;cursor:pointer;user-select:none;-webkit-user-select:none;background:linear-gradient(180deg,#f7eec4,#e3d59c 60%,#c8b776);box-shadow:inset 0 -.7cqw 0 rgba(90,70,20,.35),inset 0 .4cqw 0 rgba(255,255,255,.75),0 .5cqw 1cqw rgba(0,0,0,.6);transition:transform .08s,filter .15s,box-shadow .15s}
+.vb span{font:500 3.9cqw/1 var(--font-d);letter-spacing:.01em;color:#7c1620;white-space:nowrap;transform:rotate(-2deg)}
+.vb:hover{filter:brightness(1.12)}
+.vb:active{transform:translateY(.5cqw);box-shadow:inset 0 .6cqw 1cqw rgba(0,0,0,.5)}
+.vend__door{position:absolute;left:7%;right:7%;top:41%;height:37.5%;overflow:hidden;border-radius:1.3cqw;background:linear-gradient(180deg,#cb1a23 0%,#b3141c 60%,#8d0d14 100%);box-shadow:inset 0 0 0 .5cqw rgba(0,0,0,.28),inset 0 1.4cqw 2.4cqw rgba(255,255,255,.09)}
+.vend__door::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(0,0,0,.07) 0 2px,transparent 2px 26px)}
+.st{position:absolute;padding:.9cqw 1.7cqw;font:600 3.4cqw/1 var(--font-d);letter-spacing:.06em;white-space:nowrap;box-shadow:0 .5cqw 1cqw rgba(0,0,0,.35)}
+.st--price{left:7%;top:7%;padding:.6cqw 2.4cqw 1cqw;background:#efe3b4;color:#2b2118;font:700 9.5cqw/1 var(--font-h);letter-spacing:0;transform:rotate(-4deg)}
+.st--1{right:7%;top:11%;background:#0e2a47;color:#fff;transform:rotate(6deg)}
+.st--2{left:11%;top:47%;background:#f1f0ea;color:#151515;transform:rotate(-8deg)}
+.st--3{right:8%;top:66%;background:var(--amber);color:#151515;transform:rotate(3deg)}
+.st--q{left:33%;top:14%;padding:0;background:none;box-shadow:none;font:700 36cqw/1 var(--font-h);color:rgba(16,16,18,.6);transform:rotate(-10deg)}
+.vend__tray{position:absolute;left:11%;right:11%;top:81.5%;height:11.5%;overflow:hidden;border-radius:1.1cqw;background:#060607;box-shadow:inset 0 1.4cqw 2.4cqw #000,0 .5cqw 0 rgba(255,255,255,.14)}
+.vend__tray i{position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,rgba(70,70,74,.55),rgba(20,20,22,.2))}
+.vend__cans{position:absolute;left:11%;right:11%;top:81.5%;height:11.5%;display:grid;place-items:end center;pointer-events:none}
+.can{grid-area:1/1;width:14.5cqw;height:auto;opacity:0;transform:translateY(-420%);filter:drop-shadow(0 .8cqw 1cqw rgba(0,0,0,.7))}
+.can text{font-family:var(--font-d);font-weight:700;text-anchor:middle}
+.can .sub{font-family:var(--font-m);font-weight:500}
+@keyframes drop{
+  0%{transform:translateY(-420%) rotate(-28deg);opacity:0}
+  14%{opacity:1}
+  58%{transform:translateY(0) rotate(9deg)}
+  76%{transform:translateY(-10%) rotate(-4deg)}
+  100%{transform:translateY(0) rotate(0)}
+}
+
+/* --- чек --- */
+.receipt{position:relative;width:min(100%,460px);margin:16px auto 0;padding:13px 18px 18px;background:#f3f0e6;color:#1c1b19;font:400 13px/1.5 var(--font-m);box-shadow:0 16px 40px rgba(0,0,0,.55);transform:rotate(-1.1deg);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 6px repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 6px) no-repeat;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 6px repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 6px) no-repeat}
+.receipt__head{padding-bottom:8px;margin-bottom:9px;border-bottom:1px dashed #9b968a;font-size:11px;letter-spacing:.1em;text-align:center}
+.receipt__body{display:grid}
+.r{grid-area:1/1;visibility:hidden}
+.r--0{visibility:visible}
+.r__line{display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.1em}
+.r__line b{font-weight:500}
+.r__name{margin-top:4px;font:600 21px/1.15 var(--font-d);letter-spacing:.01em;text-transform:uppercase}
+.r__note{margin-top:5px;font:400 13px/1.45 var(--font-b);color:#3b3833}
+
+/* --- состояния автомата: кнопка, банка, чек --- */
+#v1:checked ~ .scene .vb[for="v1"],#v2:checked ~ .scene .vb[for="v2"],#v3:checked ~ .scene .vb[for="v3"],
+#v4:checked ~ .scene .vb[for="v4"],#v5:checked ~ .scene .vb[for="v5"],#v6:checked ~ .scene .vb[for="v6"]{
+  transform:translateY(.5cqw);box-shadow:inset 0 .7cqw 1.1cqw rgba(0,0,0,.55),0 0 0 .55cqw rgba(255,70,80,.6)}
+#v1:checked ~ .scene .can--1,#v2:checked ~ .scene .can--2,#v3:checked ~ .scene .can--3,
+#v4:checked ~ .scene .can--4,#v5:checked ~ .scene .can--5,#v6:checked ~ .scene .can--6{
+  opacity:1;animation:drop .85s cubic-bezier(.3,.1,.3,1) both}
+#v1:checked ~ .receipt .r--1,#v2:checked ~ .receipt .r--2,#v3:checked ~ .receipt .r--3,
+#v4:checked ~ .receipt .r--4,#v5:checked ~ .receipt .r--5,#v6:checked ~ .receipt .r--6{visibility:visible}
+#v1:checked ~ .receipt .r--0,#v2:checked ~ .receipt .r--0,#v3:checked ~ .receipt .r--0,
+#v4:checked ~ .receipt .r--0,#v5:checked ~ .receipt .r--0,#v6:checked ~ .receipt .r--0{visibility:hidden}
+#v1:focus-visible ~ .scene .vb[for="v1"],#v2:focus-visible ~ .scene .vb[for="v2"],#v3:focus-visible ~ .scene .vb[for="v3"],
+#v4:focus-visible ~ .scene .vb[for="v4"],#v5:focus-visible ~ .scene .vb[for="v5"],#v6:focus-visible ~ .scene .vb[for="v6"]{
+  outline:.9cqw solid var(--amber);outline-offset:.9cqw}
+@container (max-width:400px){
+  .vend{left:21%;width:58%;bottom:14%}
+}
+
+/* =========================================================
+   История
+   ========================================================= */
+.story{background:linear-gradient(180deg,#0d1014,var(--bg))}
+.story__grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:start}
+.story__text p{margin-top:18px;color:var(--soft);text-wrap:pretty}
+.story__text .def{margin-top:26px;padding:18px 22px;border-left:3px solid var(--red);background:linear-gradient(90deg,rgba(232,38,47,.1),transparent);color:var(--ink);font-size:clamp(18px,1.5vw,21px);line-height:1.5}
+.quote{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.quote p{font:500 clamp(24px,2.8vw,36px)/1.12 var(--font-d);text-transform:uppercase;color:var(--ink);margin:0}
+.quote cite{display:block;margin-top:12px;font:400 12px/1.5 var(--font-m);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+.story__side{display:grid;gap:22px}
+.shot{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#1a1f26,#0f1318)}
+.shot img{width:100%;height:auto;background:linear-gradient(135deg,#1a1f26,#0f1318)}
+.shot figcaption{padding:13px 16px 15px;font-size:13.5px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line)}
+.shot figcaption a{color:var(--soft)}
+.shot__tag{position:absolute;left:12px;top:12px;padding:6px 10px;background:rgba(11,13,16,.82);border:1px solid var(--line);border-radius:6px;font:500 11px/1 var(--font-m);letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.shot__stamp{position:absolute;right:14px;top:44%;padding:8px 14px;border:3px solid var(--red-hi);border-radius:6px;color:var(--red-hi);background:rgba(11,13,16,.55);font:600 clamp(14px,1.6vw,20px)/1 var(--font-d);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-9deg)}
+.shot--btn img{aspect-ratio:656/254;object-fit:cover}
+
+.dossier{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.dossier__head{padding:13px 18px;border-bottom:1px solid var(--line);font:500 11px/1 var(--font-m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+.dossier__head b{color:var(--red-hi);font-weight:500}
+.dossier dl > div{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:13px 18px;border-bottom:1px solid var(--line)}
+.dossier dl > div:last-child{border-bottom:0}
+.dossier dt{font:400 11px/1.6 var(--font-m);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dossier dd{font-size:15.5px;line-height:1.5}
+.status{color:var(--red-hi);font-weight:600}
+.ladder{display:flex;align-items:center;gap:12px;margin-top:2px}
+.ladder__i{padding:8px 12px 9px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);text-align:center}
+.ladder__i b{display:block;font:600 22px/1 var(--font-d)}
+.ladder__i span{display:block;margin-top:5px;font:400 10px/1 var(--font-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ladder__i--last{border-color:rgba(232,38,47,.5);background:rgba(232,38,47,.1)}
+.ladder > i{font-style:normal;color:var(--muted)}
+
+/* =========================================================
+   Хроника
+   ========================================================= */
+.tl{background:var(--bg)}
+.tl__list{position:relative;max-width:980px;margin-top:clamp(32px,5vw,56px)}
+.tl__list::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--red),rgba(232,38,47,.12))}
+.tl__item{position:relative;display:grid;grid-template-columns:190px 1fr;gap:4px 30px;padding:0 0 42px 46px}
+.tl__item::before{content:"";position:absolute;left:5px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--red)}
+.tl__item time{padding-top:3px;font:500 13px/1.5 var(--font-m);letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+.tl__item h3{font:600 clamp(21px,2vw,26px)/1.15 var(--font-d);text-transform:uppercase;letter-spacing:.01em;margin-bottom:8px}
+.tl__item p{color:var(--soft);text-wrap:pretty}
+.tl__item--key{padding-top:18px;padding-bottom:22px;margin-bottom:22px;border:1px solid rgba(232,38,47,.4);border-radius:14px;background:linear-gradient(100deg,rgba(232,38,47,.13),rgba(232,38,47,.02) 70%)}
+.tl__item--key::before{top:25px;background:var(--red);box-shadow:0 0 0 6px rgba(232,38,47,.2)}
+.tl__item--key h3{color:var(--red-hi)}
+.tl__item--key > *{grid-column:1/-1}
+
+/* =========================================================
+   Карта
+   ========================================================= */
+.map{background:linear-gradient(180deg,var(--bg),#0c1116 40%,var(--bg))}
+.mapx{position:relative;display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:clamp(28px,4vw,44px)}
+.mapx__stage{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#0e1318;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.mapx__svg{width:100%;height:auto}
+.mapx__svg text{font-family:var(--font-m);fill:#8491a0;font-size:10px;letter-spacing:.09em}
+.mapx__svg .m-st,.mapx__svg .m-av{fill:#a9b4bf;font-size:10.5px}
+.mapx__svg .m-tick{fill:#5d6975;font-size:8.5px;letter-spacing:.04em}
+.mapx__svg .m-park{fill:#8fc9ad;font-size:11px;letter-spacing:.14em}
+.mapx__svg .m-rail{fill:#8cc4e8;font-size:9.5px;letter-spacing:.12em}
+.mapx__svg .m-lens-t{fill:#f0b23c;font-size:9px;letter-spacing:.12em}
+.mapx__svg .m-lens-b{fill:#ff6a72;font-size:8.5px;letter-spacing:.1em}
+.pin{position:absolute;left:var(--x);top:var(--y);width:34px;height:34px;margin:-17px 0 0 -17px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--amber);background:#18212a;color:#fff;font:500 14px/1 var(--font-m);cursor:pointer;z-index:2;transition:transform .2s,background .2s,box-shadow .2s}
+.pin:hover{transform:scale(1.12)}
+.pin--1{width:42px;height:42px;margin:-21px 0 0 -21px;border-color:#fff;background:var(--red);font-size:17px;z-index:3}
+.pin--1::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--red);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+#pin1:checked ~ .mapx__stage .pin--1{box-shadow:0 0 0 6px rgba(232,38,47,.3),0 0 0 13px rgba(232,38,47,.12)}
+#pin2:checked ~ .mapx__stage .pin--2,#pin3:checked ~ .mapx__stage .pin--3,#pin4:checked ~ .mapx__stage .pin--4,#pin5:checked ~ .mapx__stage .pin--5{
+  background:var(--amber);color:#14110a;box-shadow:0 0 0 6px rgba(240,178,60,.22)}
+#pin1:focus-visible ~ .mapx__stage .pin--1,#pin2:focus-visible ~ .mapx__stage .pin--2,#pin3:focus-visible ~ .mapx__stage .pin--3,
+#pin4:focus-visible ~ .mapx__stage .pin--4,#pin5:focus-visible ~ .mapx__stage .pin--5{outline:3px solid #fff;outline-offset:3px}
+
+.mapx__panel{display:grid;gap:18px}
+.mapx__tabs{display:flex;flex-wrap:wrap;gap:8px}
+.mapx__tabs label{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;font:500 12px/1 var(--font-m);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.mapx__tabs label b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.08);font-weight:500;font-size:11px}
+.mapx__tabs label:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+#pin1:checked ~ .mapx__panel label[for="pin1"],#pin2:checked ~ .mapx__panel label[for="pin2"],#pin3:checked ~ .mapx__panel label[for="pin3"],
+#pin4:checked ~ .mapx__panel label[for="pin4"],#pin5:checked ~ .mapx__panel label[for="pin5"]{background:var(--red);border-color:var(--red);color:#fff}
+#pin1:checked ~ .mapx__panel label[for="pin1"] b,#pin2:checked ~ .mapx__panel label[for="pin2"] b,#pin3:checked ~ .mapx__panel label[for="pin3"] b,
+#pin4:checked ~ .mapx__panel label[for="pin4"] b,#pin5:checked ~ .mapx__panel label[for="pin5"] b{background:rgba(255,255,255,.25)}
+#pin1:focus-visible ~ .mapx__panel label[for="pin1"],#pin2:focus-visible ~ .mapx__panel label[for="pin2"],#pin3:focus-visible ~ .mapx__panel label[for="pin3"],
+#pin4:focus-visible ~ .mapx__panel label[for="pin4"],#pin5:focus-visible ~ .mapx__panel label[for="pin5"]{outline:2px solid var(--amber);outline-offset:2px}
+.pcard{display:none;padding:26px 26px 24px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+#pin1:checked ~ .mapx__panel .pc--1,#pin2:checked ~ .mapx__panel .pc--2,#pin3:checked ~ .mapx__panel .pc--3,
+#pin4:checked ~ .mapx__panel .pc--4,#pin5:checked ~ .mapx__panel .pc--5{display:block}
+.pcard__n{font:500 11px/1 var(--font-m);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.pcard h3{margin-top:12px;font:600 clamp(26px,2.6vw,34px)/1.08 var(--font-d);text-transform:uppercase}
+.pcard__addr{margin-top:8px;font:400 13px/1.5 var(--font-m);color:var(--muted)}
+.pcard p:not(.pcard__n):not(.pcard__addr){margin-top:16px;color:var(--soft);text-wrap:pretty}
+.pcard__meta{margin-top:18px !important;padding-top:14px;border-top:1px solid var(--line);font:400 12px/1.5 var(--font-m) !important;letter-spacing:.06em;text-transform:uppercase;color:var(--muted) !important}
+.maplegend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font:400 12px/1.4 var(--font-m);letter-spacing:.04em;color:var(--muted)}
+.maplegend span{display:inline-flex;align-items:center;gap:8px}
+.maplegend i{width:16px;height:10px;border-radius:2px}
+.maplegend .lg-b{background:#2a1a1d;border:1px solid var(--red)}
+.maplegend .lg-r{height:0;border-top:2px dashed var(--blue)}
+.maplegend .lg-p{background:#11241d;border:1px solid var(--green)}
+.mapnote{margin-top:12px;font-size:13.5px;color:var(--muted);max-width:70ch}
+.mapnote a{color:var(--soft)}
+.osm{margin-top:20px;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.osm summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;cursor:pointer;list-style:none;font:500 13px/1.3 var(--font-m);letter-spacing:.06em;text-transform:uppercase}
+.osm summary::-webkit-details-marker{display:none}
+.osm summary::after{content:"+";font-size:20px;line-height:1;color:var(--red-hi)}
+.osm[open] summary::after{content:"–"}
+.osm iframe{display:block;width:100%;height:430px;border:0;border-top:1px solid var(--line);background:#0e1318}
+.osm__note{padding:12px 20px 16px;font-size:13px;color:var(--muted)}
+
+/* =========================================================
+   Легенды
+   ========================================================= */
+.lg{position:relative;background:
+  radial-gradient(70% 50% at 50% 0%,rgba(240,178,60,.07),transparent 70%),
+  linear-gradient(180deg,#0d1014,#0b0d10)}
+.lg__tabs{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(26px,3.4vw,36px) 0 30px}
+.lg__tabs label{padding:11px 17px;border:1px solid var(--line);border-radius:999px;font:500 12px/1 var(--font-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.lg__tabs label i{font-style:normal;opacity:.6;margin-left:6px}
+.lg__tabs label:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+#lg-all:checked ~ .lg__tabs label[for="lg-all"],#lg-folk:checked ~ .lg__tabs label[for="lg-folk"],#lg-theory:checked ~ .lg__tabs label[for="lg-theory"],
+#lg-ok:checked ~ .lg__tabs label[for="lg-ok"],#lg-no:checked ~ .lg__tabs label[for="lg-no"]{background:var(--paper);border-color:var(--paper);color:var(--paper-ink)}
+#lg-all:focus-visible ~ .lg__tabs label[for="lg-all"],#lg-folk:focus-visible ~ .lg__tabs label[for="lg-folk"],#lg-theory:focus-visible ~ .lg__tabs label[for="lg-theory"],
+#lg-ok:focus-visible ~ .lg__tabs label[for="lg-ok"],#lg-no:focus-visible ~ .lg__tabs label[for="lg-no"]{outline:2px solid var(--amber);outline-offset:2px}
+.lg__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px}
+#lg-folk:checked ~ .lg__grid .card:not(.card--folk),#lg-theory:checked ~ .lg__grid .card:not(.card--theory),
+#lg-ok:checked ~ .lg__grid .card:not(.card--ok),#lg-no:checked ~ .lg__grid .card:not(.card--no){display:none}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:30px 22px 18px;border-radius:3px;color:var(--paper-ink);
+  background:
+    repeating-linear-gradient(90deg,rgba(120,100,60,.05) 0 1px,transparent 1px 5px),
+    linear-gradient(170deg,#f4eddc,#e6dcc6);
+  box-shadow:0 18px 40px rgba(0,0,0,.5);transition:transform .25s,box-shadow .25s}
+.card:nth-child(odd){transform:rotate(-.55deg)}
+.card:nth-child(even){transform:rotate(.45deg)}
+.card:hover{transform:translateY(-6px);box-shadow:0 28px 56px rgba(0,0,0,.6)}
+.card::before{content:"";position:absolute;left:50%;top:-11px;width:96px;height:24px;margin-left:-48px;background:rgba(232,222,190,.62);box-shadow:0 1px 2px rgba(0,0,0,.25);transform:rotate(-2deg)}
+.card header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card__n{font:500 11px/1.6 var(--font-m);letter-spacing:.12em;color:#7a7364}
+.stamp{flex:none;padding:5px 8px 4px;border:2px solid currentColor;border-radius:3px;font:600 10.5px/1 var(--font-m);letter-spacing:.1em;text-transform:uppercase;transform:rotate(-4deg)}
+.stamp--folk{color:#b3202a}
+.stamp--theory{color:#946300}
+.stamp--ok{color:#1c7450}
+.stamp--no{color:#fff;background:#b3202a;border-color:#b3202a}
+.card h3{font:600 22px/1.12 var(--font-d);text-transform:uppercase;letter-spacing:.01em}
+.card p{font-size:15px;line-height:1.55;color:#2f2b25;text-wrap:pretty}
+.card footer{margin-top:auto;padding-top:12px;border-top:1px dashed rgba(60,50,30,.35);font:400 11px/1.5 var(--font-m);letter-spacing:.04em;color:#6f685a}
+
+/* =========================================================
+   Финал: записка на перилах
+   ========================================================= */
+.walk{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 28% 50%,rgba(232,38,47,.1),transparent 65%),var(--bg-2)}
+.walk__rail{position:absolute;left:0;top:50%;width:100%;height:min(440px,80%);transform:translateY(-50%);opacity:.9}
+.walk__rail path{vector-effect:non-scaling-stroke}
+.walk__grid{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.note{position:relative;justify-self:center;width:min(100%,430px);padding:44px 34px 34px;background:linear-gradient(172deg,#f6f0e1,#e4dac3);color:#1d1b18;text-align:center;transform:rotate(-3.5deg);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.note::before{content:"";position:absolute;left:50%;top:-14px;width:128px;height:30px;margin-left:-64px;background:rgba(226,214,178,.72);box-shadow:0 1px 3px rgba(0,0,0,.3);transform:rotate(2deg)}
+.note__en{font:700 clamp(40px,6vw,66px)/1 var(--font-h);transform:rotate(-1.5deg)}
+.note__ru{margin-top:14px;padding-top:14px;border-top:1px dashed rgba(60,50,30,.4);font:400 13px/1.4 var(--font-m);letter-spacing:.12em;text-transform:uppercase;color:#6b6456}
+.walk__text p{margin-top:18px;color:var(--soft);text-wrap:pretty}
+.walk__text blockquote{margin-top:26px;padding-left:22px;border-left:3px solid var(--amber);font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--ink)}
+.walk__text cite{display:block;margin-top:10px;font:400 12px/1.5 var(--font-m);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.walk__text .stamp{display:inline-block;margin-top:28px;padding:10px 16px;font-size:14px;border-width:3px;transform:rotate(-5deg)}
+
+/* =========================================================
+   Подвал
+   ========================================================= */
+.foot{background:#08090b;border-top:1px solid var(--line);padding-block:clamp(56px,7vw,88px) 40px}
+.foot h2{font-size:clamp(26px,3vw,38px)}
+.src{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;margin-top:30px;counter-reset:src}
+.src li{counter-increment:src;display:grid;grid-template-columns:34px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--muted)}
+.src li::before{content:counter(src,decimal-leading-zero);font:500 12px/1.9 var(--font-m);color:#5d6670}
+.src a{color:var(--soft);text-decoration-color:rgba(255,255,255,.25);text-underline-offset:3px}
+.src a:hover{color:#fff;text-decoration-color:var(--red)}
+.src b{color:var(--ink);font-weight:500}
+.foot__meta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px;margin-top:36px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.foot__meta a{color:var(--soft)}
+.foot__meta p + p{margin-top:10px}
+.foot__badge{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;font:500 11px/1.3 var(--font-m);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.foot__badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.foot__copy{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font:400 12px/1.6 var(--font-m);letter-spacing:.04em;color:#5d6670}
+
+/* =========================================================
+   Анимация появления (только при поддержке и без reduced motion)
+   ========================================================= */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .reveal{animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% cover 26%}
+    /* у повёрнутых элементов меняем только прозрачность, чтобы не сбить их наклон */
+    .card.reveal,.note.reveal,.stamp.reveal{animation-name:fade}
+  }
+}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* =========================================================
+   Адаптив
+   ========================================================= */
+@media (max-width:1024px){
+  .hero__grid{grid-template-columns:1fr;min-height:0}
+  .hero__scene{width:min(100%,460px);order:2}
+  .story__grid,.mapx,.walk__grid{grid-template-columns:1fr}
+  .lg__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tl__item{grid-template-columns:150px 1fr;gap:4px 22px}
+}
+@media (max-width:720px){
+  .brand span{display:none}
+  .nav{gap:14px}
+  .nav a{font-size:11px;letter-spacing:.06em}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .tl__item{grid-template-columns:1fr;padding-left:38px}
+  .tl__list::before{left:8px}
+  .tl__item::before{left:2px}
+  .dossier dl > div{grid-template-columns:1fr;gap:3px}
+  .ladder{flex-wrap:wrap}
+  .src,.foot__meta{grid-template-columns:1fr}
+  .lg__grid{grid-template-columns:1fr}
+  .pin{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:13px}
+  .pin--1{width:36px;height:36px;margin:-18px 0 0 -18px;font-size:15px}
+  .osm iframe{height:320px}
+  .receipt{font-size:12px}
+}
+@media (max-width:380px){
+  .nav{gap:9px}
+  .nav a{font-size:10px;letter-spacing:.02em}
+  .btn{padding:14px 18px;font-size:12px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .pin--1::after{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Перейти к содержанию</a>
+
+<!-- Общий градиент для объёма банок -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gCan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".5"/>
+      <stop offset=".2" stop-color="#fff" stop-opacity=".4"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#000" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".6"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ================= ШАПКА ================= -->
+<header class="site">
+  <div class="wrap site__in">
+    <a class="brand" href="#top" aria-label="Наверх">
+      <svg viewBox="0 0 22 22" aria-hidden="true"><rect x="3" y="1.5" width="16" height="19" rx="2" fill="#e8262f"/><rect x="5.5" y="3.5" width="11" height="3.6" rx=".8" fill="#fff"/><rect x="5.5" y="15.5" width="11" height="2.6" rx=".6" fill="#1d0507"/><circle cx="8" cy="10.5" r="1" fill="#f0b23c"/><circle cx="11" cy="10.5" r="1" fill="#f0b23c"/><circle cx="14" cy="10.5" r="1" fill="#f0b23c"/></svg>
+      <span>Дело <b>№ 918</b> · E John St</span>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#story">История</a>
+      <a href="#timeline">Хроника</a>
+      <a href="#map">Карта</a>
+      <a href="#legends">Легенды</a>
+      <a href="#sources">Источники</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= ПЕРВЫЙ ЭКРАН ================= -->
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="kicker">Капитол-Хилл, Сиэтл · 47.6200° с. ш., 122.3199° з. д.</p>
+      <h1 class="hero__title">
+        <span class="t1">Таинственный</span>
+        <span class="t2">автомат</span>
+        <span class="t3">с газировкой</span>
+        <span class="place">в Капитол-Хилл</span>
+      </h1>
+      <p class="hero__lead">Два десятилетия на тротуаре Сиэтла стоял старый автомат Coca-Cola. Он продавал банку за 55 центов, выдавал напитки, снятые с производства, и никто не мог сказать, кто его наполняет. Летом 2018 года автомат исчез, оставив на перилах записку: «Ушёл на прогулку».</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#story">Читать историю</a>
+        <a class="btn btn--ghost" href="#map">Карта места</a>
+      </div>
+      <dl class="stats">
+        <div><dt>1990-е — 2018</dt><dd>годы работы</dd></div>
+        <div><dt>55 ¢ → $1</dt><dd>цена банки</dd></div>
+        <div><dt>6 из 6</dt><dd>кнопок «? mystery ?»</dd></div>
+        <div><dt>35 000+</dt><dd>подписчиков страницы</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero__scene">
+      <form class="vendform" aria-label="Интерактивный автомат: нажмите любую кнопку, чтобы получить банку">
+        <input class="vh" type="radio" name="vend" id="v1" aria-label="Таинственная кнопка 1">
+        <input class="vh" type="radio" name="vend" id="v2" aria-label="Таинственная кнопка 2">
+        <input class="vh" type="radio" name="vend" id="v3" aria-label="Таинственная кнопка 3">
+        <input class="vh" type="radio" name="vend" id="v4" aria-label="Таинственная кнопка 4">
+        <input class="vh" type="radio" name="vend" id="v5" aria-label="Таинственная кнопка 5">
+        <input class="vh" type="radio" name="vend" id="v6" aria-label="Таинственная кнопка 6">
+
+        <div class="scene">
+          <!-- Декорация: стена мастерской, фонарь, телефонная будка, перила, мокрый тротуар -->
+          <svg class="scene__art" viewBox="0 0 640 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0f13"/><stop offset="1" stop-color="#171c22"/></linearGradient>
+              <pattern id="brick" width="46" height="22" patternUnits="userSpaceOnUse">
+                <path d="M0 .5H46M0 11.5H46M.5 0V11M23.5 0V11M45.5 0V11M11.5 11V22M34.5 11V22" stroke="rgba(255,255,255,.05)" fill="none"/>
+              </pattern>
+              <linearGradient id="gWalk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2128"/><stop offset=".75" stop-color="#10151a"/><stop offset="1" stop-color="#0a0d10"/></linearGradient>
+              <linearGradient id="gCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7b5" stop-opacity=".42"/><stop offset=".55" stop-color="#ffd28a" stop-opacity=".12"/><stop offset="1" stop-color="#ffd28a" stop-opacity="0"/></linearGradient>
+              <radialGradient id="gRed" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff2b36" stop-opacity=".5"/><stop offset=".6" stop-color="#ff2b36" stop-opacity=".14"/><stop offset="1" stop-color="#ff2b36" stop-opacity="0"/></radialGradient>
+              <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a2630"/><stop offset=".5" stop-color="#0c1218"/><stop offset="1" stop-color="#141e26"/></linearGradient>
+            </defs>
+
+            <!-- стена -->
+            <rect width="640" height="604" fill="url(#gWall)"/>
+            <rect width="640" height="604" fill="url(#brick)"/>
+            <rect y="556" width="640" height="48" fill="#0b0e12"/>
+
+            <!-- вывеска и витрина мастерской -->
+            <rect x="24" y="138" width="140" height="40" rx="2" fill="#10161b" stroke="#2a333b"/>
+            <text x="94" y="162" text-anchor="middle" class="sign">BROADWAY LOCKSMITH</text>
+            <rect x="28" y="192" width="132" height="330" fill="url(#gGlass)" stroke="#2a333b" stroke-width="6"/>
+            <path d="M44 506 150 214" stroke="rgba(255,255,255,.05)" stroke-width="28"/>
+            <g stroke="#33404b" stroke-width="2" stroke-linecap="round">
+              <path d="M50 240h8M64 240h8M78 240h8M92 240h8M50 256h8M64 256h8M78 256h8M92 256h8M50 272h8M64 272h8M78 272h8M92 272h8"/>
+              <path d="M50 250v10M64 250v10M78 250v10M92 250v10M50 266v10M64 266v10M78 266v10M92 266v10"/>
+            </g>
+            <rect x="46" y="430" width="96" height="70" rx="3" fill="#121a21" stroke="#26303a"/>
+            <rect x="56" y="444" width="30" height="14" fill="#1c2832"/>
+            <rect x="56" y="466" width="76" height="8" fill="#1c2832"/>
+
+            <!-- красное свечение автомата на стене -->
+            <ellipse class="halo" cx="320" cy="410" rx="250" ry="270" fill="url(#gRed)"/>
+
+            <!-- тротуар, бордюр, дорога -->
+            <rect y="604" width="640" height="140" fill="url(#gWalk)"/>
+            <g stroke="rgba(255,255,255,.04)" stroke-width="1.5"><path d="M90 604V736M210 604V736M330 604V736M450 604V736M570 604V736M0 672H640"/></g>
+            <rect y="736" width="640" height="12" fill="#252c34"/>
+            <rect y="748" width="640" height="32" fill="#090c0f"/>
+            <ellipse cx="320" cy="664" rx="190" ry="34" fill="url(#gRed)"/>
+            <rect x="497" y="606" width="16" height="130" fill="rgba(255,236,200,.05)"/>
+
+            <!-- фонарь -->
+            <rect x="592" y="0" width="8" height="604" fill="#1c232a"/>
+            <path d="M596 62C596 30 520 40 505 76" stroke="#1c232a" stroke-width="7" fill="none"/>
+            <rect x="476" y="74" width="58" height="16" rx="6" fill="#232b33"/>
+            <ellipse cx="505" cy="92" rx="22" ry="5" fill="#fff1cf"/>
+
+            <!-- перила, к которым был прикручен автомат -->
+            <g stroke="#39434c" stroke-width="5" stroke-linecap="round">
+              <path d="M120 452H640M120 520H640"/>
+              <path d="M124 440V640M204 440V640M284 440V640M364 440V640M444 440V640M524 440V640M604 440V640"/>
+            </g>
+            <path d="M120 450H640M120 518H640" stroke="rgba(255,255,255,.13)" stroke-width="1.2"/>
+
+            <!-- телефонная будка — «единственный сосед» -->
+            <g>
+              <rect x="484" y="372" width="84" height="280" fill="#10161b" stroke="#2a333b" stroke-width="3"/>
+              <rect x="480" y="350" width="92" height="24" rx="2" fill="#18242c" stroke="#2a333b"/>
+              <text x="526" y="367" text-anchor="middle" class="phone" transform="rotate(-2 526 362)">PHONE</text>
+              <rect x="492" y="384" width="32" height="252" fill="rgba(120,170,190,.07)" stroke="#2a333b" stroke-width="2"/>
+              <rect x="530" y="384" width="30" height="252" fill="rgba(120,170,190,.05)" stroke="#2a333b" stroke-width="2"/>
+              <path d="M494 420l14 18-9 22M534 470l20 26M500 560l18-14" stroke="rgba(200,225,240,.25)" stroke-width="1.2" fill="none"/>
+              <rect x="478" y="648" width="96" height="8" fill="#1b2229"/>
+            </g>
+
+            <!-- конус света -->
+            <path class="cone" d="M484 94H526L690 690H250Z" fill="url(#gCone)"/>
+          </svg>
+
+          <!-- Сам автомат: шесть кнопок «?mystery?» -->
+          <div class="vend">
+            <div class="vend__cab">
+              <div class="vend__head"><span>Coca-Cola</span></div>
+              <div class="vend__ctrl">
+                <div class="vend__coin" aria-hidden="true"><i></i></div>
+                <div class="vend__btns">
+                  <label class="vb" for="v1"><span>?mystery?</span></label>
+                  <label class="vb" for="v2"><span>?mystery?</span></label>
+                  <label class="vb" for="v3"><span>?mystery?</span></label>
+                  <label class="vb" for="v4"><span>?mystery?</span></label>
+                  <label class="vb" for="v5"><span>?mystery?</span></label>
+                  <label class="vb" for="v6"><span>?mystery?</span></label>
+                </div>
+              </div>
+              <div class="vend__door" aria-hidden="true">
+                <span class="st st--price">75¢</span>
+                <span class="st st--1">SEATTLE</span>
+                <span class="st st--2">RAIN CITY</span>
+                <span class="st st--3">CAPITOL HILL</span>
+                <span class="st st--q">?</span>
+              </div>
+              <div class="vend__tray" aria-hidden="true"><i></i></div>
+              <div class="vend__cans" aria-hidden="true">
+                <svg class="can can--1" viewBox="0 0 60 100">
+                  <path d="M6 10V90A24 7 0 0 0 54 90V10Z" fill="#e9ece6"/>
+                  <path d="M6 40V62A24 7 0 0 0 54 62V40Z" fill="#2f9e55"/>
+                  <path d="M6 10V90A24 7 0 0 0 54 90V10Z" fill="url(#gCan)"/>
+                  <ellipse cx="30" cy="10" rx="24" ry="7" fill="#d5d9dc"/><ellipse cx="30" cy="10" rx="18" ry="4.6" fill="#aab1b6"/>
+                  <text x="30" y="34" font-size="10" fill="#2f9e55">MTN DEW</text>
+                  <text x="30" y="55" font-size="8" fill="#fff">WHITE OUT</text>
+                  <text x="30" y="80" font-size="6" fill="#5d6468" class="sub">12 FL OZ</text>
+                </svg>
+                <svg class="can can--2" viewBox="0 0 60 100">
+                  <path d="M6 10V90A24 7 0 0 0 54 90V10Z" fill="#d3202a"/>
+                  <path d="M6 30V70A24 7 0 0 0 54 70V30Z" fill="#ffd23f"/>
+                  <path d="M6 10V90A24 7 0 0 0 54 90V10Z" fill="url(#gCan)"/>
+                  <ellipse cx="30" cy="10" rx="24" ry="7" fill="#d5d9dc"/><ellipse cx="30" cy="10" rx="18" ry="4.6" fill="#aab1b6"/>
+                  <text x="30" y="47" font-size="9" fill="#b3121b">HAWAIIAN</text>
+                  <text x="30" y="61" font-size="11" fill="#b3121b">PUNCH</text>
+                  <text x="30" y="86" font-size="6" fill="#fff" class="sub">FRUIT JUICY RED</text>
+                </svg>
+                <svg class="can can--3" viewBox="0 0 60 100">
+                  <path d="M6 10V90A24 7 0 0 0 54 90V10Z" fill="#6b2fa0"/>
+                  <path d="M6 24V34A24 7 0 0 0 54 34V24Z" fill="#ff8a1f"/>
+                  <path d="M6 10V90A24 7 0 0 0 54 90V10Z" fill="url(#gCan)"/>
+                  <ellipse cx="30" cy="10" rx="24" ry="7" fill="#d5d9dc"/><ellipse cx="30" cy="10" rx="18" ry="4.6" fill="#aab1b6"/>
+                  <text x="30" y="52" font-size="9" fill="#fff">GRAPE</text>
+                  <text x="30" y="67" font-size="12" fill="#fff">FANTA</text>
+                  <text x="30" y="86" font-size="6" fill="#e9d8ff" class="sub">12 FL OZ</text>
+                </svg>
+                <svg class="can can--4" viewBox="0 0 60 100">
+                  <path d="M6 10V90A24 7 0 0 0 54 90V10Z" fill="#d81e5b"/>
+                  <path d="M6 10V90A24 7 0 0 0 54 90V10Z" fill="url(#gCan)"/>
+                  <ellipse cx="30" cy="10" rx="24" ry="7" fill="#d5d9dc"/><ellipse cx="30" cy="10" rx="18" ry="4.6" fill="#aab1b6"/>
+                  <text x="30" y="60" font-size="24" fill="#fff">tab</text>
+                  <text x="30" y="82" font-size="6" fill="#ffd3e2" class="sub">SINCE 1963</text>
+                </svg>
+                <svg class="can can--5" viewBox="0 0 60 100">
+                  <path d="M6 10V90A24 7 0 0 0 54 90V10Z" fill="#1746a2"/>
+                  <path d="M6 58V74A24 7 0 0 0 54 74V58Z" fill="#e3262b"/>
+                  <path d="M6 10V90A24 7 0 0 0 54 90V10Z" fill="url(#gCan)"/>
+                  <ellipse cx="30" cy="10" rx="24" ry="7" fill="#d5d9dc"/><ellipse cx="30" cy="10" rx="18" ry="4.6" fill="#aab1b6"/>
+                  <text x="30" y="48" font-size="11" fill="#fff">PEPSI</text>
+                  <text x="30" y="70" font-size="10" fill="#fff">A.M.</text>
+                  <text x="30" y="86" font-size="6" fill="#cfe0ff" class="sub">1989 TEST</text>
+                </svg>
+                <svg class="can can--6" viewBox="0 0 60 100">
+                  <path d="M6 10V90A24 7 0 0 0 54 90V10Z" fill="#7a1f2b"/>
+                  <path d="M6 36V66A24 7 0 0 0 54 66V36Z" fill="#f4e9d8"/>
+                  <path d="M6 10V90A24 7 0 0 0 54 90V10Z" fill="url(#gCan)"/>
+                  <ellipse cx="30" cy="10" rx="24" ry="7" fill="#d5d9dc"/><ellipse cx="30" cy="10" rx="18" ry="4.6" fill="#aab1b6"/>
+                  <text x="30" y="50" font-size="11" fill="#7a1f2b">Dr</text>
+                  <text x="30" y="62" font-size="10" fill="#7a1f2b">Pepper</text>
+                  <text x="30" y="84" font-size="6" fill="#f4e9d8" class="sub">EST. 1885</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Дождь -->
+          <svg class="scene__rain" viewBox="0 0 640 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <pattern id="rainA" width="170" height="280" patternUnits="userSpaceOnUse">
+                <g stroke="#d6e8f2" stroke-width="1.3" stroke-linecap="round">
+                  <path d="M14 8v40" opacity=".55"/><path d="M52 120v26" opacity=".35"/><path d="M83 34v52" opacity=".5"/><path d="M118 190v34" opacity=".4"/>
+                  <path d="M146 70v22" opacity=".3"/><path d="M31 210v46" opacity=".5"/><path d="M99 250v28" opacity=".35"/><path d="M160 150v40" opacity=".45"/><path d="M66 96v18" opacity=".28"/>
+                </g>
+              </pattern>
+              <pattern id="rainB" width="230" height="360" patternUnits="userSpaceOnUse">
+                <g stroke="#d6e8f2" stroke-width="1" stroke-linecap="round">
+                  <path d="M22 40v64" opacity=".3"/><path d="M74 200v40" opacity=".22"/><path d="M131 10v48" opacity=".3"/><path d="M178 130v70" opacity=".25"/>
+                  <path d="M214 280v44" opacity=".22"/><path d="M40 300v52" opacity=".28"/><path d="M110 110v30" opacity=".2"/>
+                </g>
+              </pattern>
+            </defs>
+            <g transform="rotate(11 320 390)">
+              <rect class="rainfall rainfall--a" x="-160" y="-420" width="960" height="1300" fill="url(#rainA)"/>
+              <rect class="rainfall rainfall--b" x="-160" y="-420" width="960" height="1300" fill="url(#rainB)"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Чек: что выпало -->
+        <div class="receipt" aria-live="polite">
+          <p class="receipt__head">АВТОМАТ № 918 · E JOHN ST · СИЭТЛ</p>
+          <div class="receipt__body">
+            <div class="r r--0">
+              <p class="r__line"><b>ВЫБЕРИТЕ КНОПКУ</b><span>6 × «?mystery?»</span></p>
+              <p class="r__note">Все шесть подписаны одинаково. Настоящий автомат выдавал напиток случайно — здесь каждая кнопка выдаёт одну из задокументированных находок.</p>
+            </div>
+            <div class="r r--1">
+              <p class="r__line"><b>ВЫДАНО</b><span>75 ¢</span></p>
+              <p class="r__name">Mountain Dew White Out</p>
+              <p class="r__note">Выпускался в 2010–2014 годах. Именно его получила журналистка Vice, потратив три доллара.</p>
+            </div>
+            <div class="r r--2">
+              <p class="r__line"><b>ВЫДАНО</b><span>75 ¢</span></p>
+              <p class="r__name">Hawaiian Punch</p>
+              <p class="r__note">Гавайский пунш в банке — редкость в Сиэтле. В 2016 году покупатель жаловался, что не получил его с первого раза.</p>
+            </div>
+            <div class="r r--3">
+              <p class="r__line"><b>ВЫДАНО</b><span>75 ¢</span></p>
+              <p class="r__name">Grape Fanta</p>
+              <p class="r__note">Виноградная Fanta — одна из четырёх банок, которые журналистка Vice получила за три доллара.</p>
+            </div>
+            <div class="r r--4">
+              <p class="r__line"><b>ВЫДАНО</b><span>75 ¢</span></p>
+              <p class="r__name">Tab</p>
+              <p class="r__note">Кола, снятая с производства в 2020 году. Покупатель вспоминал о такой банке в ноябре 2016-го.</p>
+            </div>
+            <div class="r r--5">
+              <p class="r__line"><b>ВЫДАНО</b><span>55 ¢</span></p>
+              <p class="r__name">Dr Pepper</p>
+              <p class="r__note">Две банки Dr Pepper получил в 2002 году репортёр The Stranger — вместе с ананасовой и клубничной Fanta.</p>
+            </div>
+            <div class="r r--6">
+              <p class="r__line"><b>ВЫДАНО</b><span>75 ¢</span></p>
+              <p class="r__name">Pepsi AM</p>
+              <p class="r__note">«Утренняя» кола, тест 1989 года. Из городских легенд: документально её в автомате не видели.</p>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ИСТОРИЯ ================= -->
+<section class="story" id="story">
+  <div class="wrap story__grid">
+    <div class="story__text">
+      <p class="kicker reveal">Что это было</p>
+      <h2 class="reveal">Автомат, которого не должно было быть</h2>
+      <p class="def reveal">Таинственный автомат с газировкой в Капитол-Хилл — автомат по продаже кока-колы в районе Капитол-Хилл города Сиэтл, штат Вашингтон, США.</p>
+      <p class="reveal">Автомат стоял на северной стороне улицы E John Street, в сотне шагов от Бродвея, прямо перед слесарной мастерской Broadway Locksmith. Машина 1970-х годов с брендингом Coca-Cola — потёртая, в граффити и наклейках — продавала напитки самых разных производителей. В 2002 году её единственным соседом была такая же побитая телефонная будка.</p>
+      <p class="reveal">Главной особенностью были кнопки. В 2002 году пять из шести подписаны как обычно — Coca-Cola, Mountain Dew, 7 Up, Barq's Root Beer и Pepsi, — а на шестой фломастером выведено «? mystery ?». К 2009 году таинственных кнопок стало две, к 2014-му — все шесть. Нажатие такой кнопки давало случайную банку: от виноградной Fanta до гавайского пунша.</p>
+      <p class="reveal">Кто владелец, кто наполняет автомат и кто забирает выручку — не знал никто. Мастерская давала машине электричество, но её сотрудники уверяли, что никогда не видели, как её обслуживают. В 2015 году The Seattle Times сообщила, что в городских реестрах нет ни одного разрешения на этот автомат.</p>
+      <p class="reveal">За двадцать лет автомат стал местной достопримечательностью: о нём писали Vice, Der Spiegel и блог самой Coca-Cola, а на его страницу в Facebook подписались десятки тысяч человек. Для Капитол-Хилл — района, который за эти годы из «гранжевой» окраины превратился в один из самых дорогих кварталов Сиэтла, — это была последняя неразгаданная мелочь.</p>
+      <blockquote class="quote reveal">
+        <p>«Самый ужасающий торговый автомат Сиэтла»</p>
+        <cite>Дэвид Шмадер, The Stranger, 24 октября 2002 года</cite>
+      </blockquote>
+    </div>
+
+    <aside class="story__side">
+      <figure class="shot reveal">
+        <span class="shot__tag">Вещдок № 1 · 6 апреля 2014</span>
+        <span class="shot__stamp">Пропал 29.06.2018</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Coke_machine_on_E._John_St._in_Capitol_Hill%2C_Seattle_%282014%29.JPG/1280px-Coke_machine_on_E._John_St._in_Capitol_Hill%2C_Seattle_%282014%29.JPG"
+             srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Coke_machine_on_E._John_St._in_Capitol_Hill%2C_Seattle_%282014%29.JPG/500px-Coke_machine_on_E._John_St._in_Capitol_Hill%2C_Seattle_%282014%29.JPG 500w,
+                     https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Coke_machine_on_E._John_St._in_Capitol_Hill%2C_Seattle_%282014%29.JPG/960px-Coke_machine_on_E._John_St._in_Capitol_Hill%2C_Seattle_%282014%29.JPG 960w,
+                     https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Coke_machine_on_E._John_St._in_Capitol_Hill%2C_Seattle_%282014%29.JPG/1280px-Coke_machine_on_E._John_St._in_Capitol_Hill%2C_Seattle_%282014%29.JPG 1280w"
+             sizes="(max-width: 1024px) 92vw, 42vw"
+             width="1280" height="960" loading="lazy" decoding="async"
+             alt="Автомат Coca-Cola на тротуаре перед мастерской Broadway Locksmith, 2014 год">
+        <figcaption>Автомат перед мастерской Broadway Locksmith, 2014 год. Фото: <a href="https://commons.wikimedia.org/wiki/User:Another_Believer" target="_blank" rel="noopener">Another Believer</a> / <a href="https://commons.wikimedia.org/wiki/File:Coke_machine_on_E._John_St._in_Capitol_Hill,_Seattle_(2014).JPG" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</figcaption>
+      </figure>
+
+      <figure class="shot shot--btn reveal">
+        <span class="shot__tag">Вещдок № 2 · кнопка</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Button_on_mystery_soda_machine_%282014%29.jpg"
+             width="656" height="254" loading="lazy" decoding="async"
+             alt="Крупный план одной из кнопок автомата с надписью «? mystery ?»">
+        <figcaption>Одна из кнопок «? mystery ?». Фото: <a href="https://commons.wikimedia.org/wiki/User:Another_Believer" target="_blank" rel="noopener">Another Believer</a> / <a href="https://commons.wikimedia.org/wiki/File:Button_on_mystery_soda_machine_(2014).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</figcaption>
+      </figure>
+
+      <div class="dossier reveal">
+        <p class="dossier__head"><span>Досье · объект 918</span><b>статус: не найден</b></p>
+        <dl>
+          <div><dt>Адрес</dt><dd>918 E John St, Капитол-Хилл, Сиэтл, WA 98102 — северная сторона улицы, между Бродвеем и 10-й авеню Ист</dd></div>
+          <div><dt>Машина</dt><dd>автомат Coca-Cola 1970-х годов; точная модель не установлена</dd></div>
+          <div><dt>Кнопки</dt><dd>шесть, в две строки по три; с 2014 года все подписаны «? mystery ?»</dd></div>
+          <div><dt>Цена</dt><dd>
+            <div class="ladder" aria-label="Цена банки по годам">
+              <div class="ladder__i"><b>55 ¢</b><span>2002</span></div><i aria-hidden="true">→</i>
+              <div class="ladder__i"><b>75 ¢</b><span>2014</span></div><i aria-hidden="true">→</i>
+              <div class="ladder__i ladder__i--last"><b>$1</b><span>январь 2018</span></div>
+            </div>
+          </dd></div>
+          <div><dt>Питание</dt><dd>от сети слесарной мастерской Broadway Locksmith</dd></div>
+          <div><dt>Разрешения</dt><dd>в реестрах города не найдены (2015)</dd></div>
+          <div><dt>Статус</dt><dd><span class="status">исчез 29 июня 2018 года</span>; местонахождение неизвестно</dd></div>
+        </dl>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= ХРОНИКА ================= -->
+<section class="tl" id="timeline">
+  <div class="wrap">
+    <p class="kicker kicker--amber reveal">Хроника</p>
+    <h2 class="reveal">От 55 центов до записки на перилах</h2>
+    <ol class="tl__list">
+      <li class="tl__item reveal">
+        <time datetime="1986">1986</time>
+        <div><h3>Самое раннее свидетельство</h3>
+        <p>По словам Эрика Хейса из Broadway Locksmith (USA Today, 2015), автомат уже стоял у мастерской, когда он купил здание и открыл дело в 1986 году. Сотрудники мастерской в том же году оценивали возраст автомата в двадцать лет. Большинство источников датируют его появление 1990-ми годами.</p></div>
+      </li>
+      <li class="tl__item reveal">
+        <time datetime="2002-10-24">24 октября 2002</time>
+        <div><h3>Первая публикация</h3>
+        <p>The Stranger печатает заметку Дэвида Шмадера «Coke machine, near the corner of John &amp; Broadway»: «самый ужасающий торговый автомат Сиэтла». Цена — 55 центов, пять обычных кнопок и одна «Mystery». Репортёр потратил пять долларов и получил Cherry Coke, Dr Pepper, Fanta Pineapple, Fanta Strawberry, Country Time Lemonade и Mountain Dew Code Red — ни одного из «обычных» вариантов.</p></div>
+      </li>
+      <li class="tl__item reveal">
+        <time datetime="2009">2009</time>
+        <div><h3>Таинственных кнопок становится больше</h3>
+        <p>На фотографиях лета и осени 2009 года две кнопки из шести уже подписаны «? mystery ?», а остальные выдают колу, Mountain Dew и Pepsi.</p></div>
+      </li>
+      <li class="tl__item reveal">
+        <time datetime="2012">2012</time>
+        <div><h3>Короткометражка</h3>
+        <p>Студентка Марси Стоун-Франсуа снимает фантастический короткий фильм «Mystery Soda»: застенчивый юноша нажимает таинственную кнопку и получает зловещую чёрную банку.</p></div>
+      </li>
+      <li class="tl__item reveal">
+        <time datetime="2014-03-26">26 марта 2014</time>
+        <div><h3>Vice: «В Сиэтле есть автомат с привидением»</h3>
+        <p>Статья Хилари Поллак делает автомат известным далеко за пределами Сиэтла. Цена выросла до 75 центов, все шесть кнопок стали «? mystery ?». О машине пишут Der Spiegel и блог самой Coca-Cola. 6 апреля 2014 года сделана фотография, которая сегодня иллюстрирует статьи Википедии.</p></div>
+      </li>
+      <li class="tl__item reveal">
+        <time datetime="2014-05">Май 2014</time>
+        <div><h3>Люди у открытого автомата</h3>
+        <p>Capitol Hill Seattle Blog публикует снимок, сделанный из проезжающей машины: мужчина и женщина стоят у автомата с открытой дверцей. Их лица не видны, личности не установлены.</p></div>
+      </li>
+      <li class="tl__item reveal">
+        <time datetime="2015">2015</time>
+        <div><h3>«Сверхъестественный» автомат и пустые реестры</h3>
+        <p>The Seattle Times: автомат всегда полон, но кто его наполняет — неизвестно; у города нет на него разрешений; у страницы в Facebook больше 20 тысяч подписчиков.</p></div>
+      </li>
+      <li class="tl__item reveal">
+        <time datetime="2018-01">Январь 2018</time>
+        <div><h3>Цена — один доллар</h3>
+        <p>В том же месяце, когда Сиэтл ввёл акциз на сладкие напитки, автомат поднял цену с 75 центов до доллара. Сотрудники мастерской узнали об этом от журналистов.</p></div>
+      </li>
+      <li class="tl__item tl__item--key reveal">
+        <time datetime="2018-06-29">29 июня 2018</time>
+        <div><h3>Исчезновение</h3>
+        <p>Автомат пропал после работ на соседней автобусной остановке и тротуаре. На перилах осталась записка «Went for a walk» — «Ушёл на прогулку», а страница в Facebook сообщила: «Собираюсь прогуляться, нужно найти себя. Может, даже принять душ». Сотрудник мастерской заметил, что автомат был аккуратно подключён к сети: значит, его сняли бережно и намеренно.</p></div>
+      </li>
+      <li class="tl__item reveal">
+        <time datetime="2018-09">Сентябрь 2018</time>
+        <div><h3>Фальшивые селфи</h3>
+        <p>В соцсетях появляются фото автомата у башни Спейс-Нидл и в Олимпийском парке скульптур. The Seattle Times проверяет: на снимке у башни виден брезент, которого в тот день на ней не было, а цена на автомате — 75 центов, хотя с января она была доллар.</p></div>
+      </li>
+      <li class="tl__item reveal">
+        <time datetime="2022">2022</time>
+        <div><h3>Слухи о Шорлайне</h3>
+        <p>Страница публикует фото ещё более побитого автомата. В октябре Atlas Obscura сообщает, что автомат видели по адресу 17503 8th Ave NE в Шорлайне, но к декабрю он исчез и оттуда; очевидцы говорят, что это была другая, более новая машина.</p></div>
+      </li>
+      <li class="tl__item reveal">
+        <time>2023–2024</time>
+        <div><h3>Тишина</h3>
+        <p>В августе 2023 года сотрудник Broadway Locksmith подтверждает, что автомат так и не появлялся. Seattle Met сомневается, что Капитол-Хилл «всё ещё достаточно странный» для такой загадки. 9 июня 2024 года страница автомата публикует пост: «В пути! Меня уложили на старомодную больничную кровать».</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= КАРТА ================= -->
+<section class="map" id="map">
+  <div class="wrap">
+    <p class="kicker reveal">Место на карте</p>
+    <h2 class="reveal">Угол E John Street и 10-й авеню</h2>
+    <p class="sec-lead reveal">Автомат стоял на северной стороне E John Street, примерно в 75 метрах к востоку от Бродвея, на северо-западном углу перекрёстка с 10-й авеню Ист. Нажмите на метку — или выберите место в списке.</p>
+
+    <div class="mapx">
+      <input class="vh" type="radio" name="pin" id="pin1" aria-label="Автомат" checked>
+      <input class="vh" type="radio" name="pin" id="pin2" aria-label="Автобусная остановка">
+      <input class="vh" type="radio" name="pin" id="pin3" aria-label="Станция Capitol Hill">
+      <input class="vh" type="radio" name="pin" id="pin4" aria-label="Букинист напротив">
+      <input class="vh" type="radio" name="pin" id="pin5" aria-label="Парк Кал-Андерсон">
+
+      <div class="mapx__stage">
+        <!-- Схема: 2 px = 1 м; x = (lon + 122.3220) × 150080, y = (47.6215 − lat) × 222400 -->
+        <svg class="mapx__svg" viewBox="0 0 810 845" role="img" aria-labelledby="mapTitle mapDesc">
+          <title id="mapTitle">Схема квартала вокруг 918 E John St в Капитол-Хилл</title>
+          <desc id="mapDesc">Схематичная карта: Бродвей, 10-я, 11-я и 12-я авеню Ист, улицы E Thomas St, E John St и E Denny Way, парк Кал-Андерсон и станция лайт-рейла Capitol Hill. Место автомата — на северо-западном углу 10-й авеню и E John St.</desc>
+          <defs>
+            <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <path d="M0 0V10" stroke="rgba(95,174,139,.28)" stroke-width="1.4"/>
+            </pattern>
+            <clipPath id="lens"><circle cx="150" cy="722" r="112"/></clipPath>
+            <g id="mapbase">
+              <!-- улицы -->
+              <rect x="-10" y="-10" width="830" height="865" fill="#1a222b"/>
+              <!-- кварталы -->
+              <g fill="#0f1419" stroke="rgba(255,255,255,.07)">
+                <rect x="-10" y="-10" width="170" height="94"/><rect x="186" y="-10" width="173" height="94"/><rect x="377" y="-10" width="179" height="94"/><rect x="572" y="-10" width="184" height="94"/><rect x="772" y="-10" width="60" height="94"/>
+                <rect x="-10" y="98" width="170" height="244"/><rect x="186" y="98" width="173" height="244"/><rect x="377" y="98" width="179" height="244"/><rect x="572" y="98" width="184" height="244"/><rect x="772" y="98" width="60" height="244"/>
+                <rect x="-10" y="360" width="170" height="241"/><rect x="186" y="360" width="173" height="241"/><rect x="377" y="360" width="179" height="241"/><rect x="572" y="360" width="184" height="241"/><rect x="772" y="360" width="60" height="241"/>
+                <rect x="-10" y="621" width="170" height="240"/><rect x="186" y="621" width="98" height="240"/><rect x="572" y="621" width="184" height="240"/><rect x="772" y="621" width="60" height="240"/>
+              </g>
+              <!-- переулки -->
+              <path d="M75 98V342M272 98V290M466 98V342M664 98V342M75 360V601M272 372V601M466 360V601M664 360V601" stroke="rgba(255,255,255,.05)" stroke-width="3"/>
+              <!-- парк Кал-Андерсон -->
+              <rect x="294" y="627" width="261" height="234" fill="#11241d" stroke="rgba(95,174,139,.45)"/>
+              <rect x="294" y="627" width="261" height="234" fill="url(#hatch)"/>
+              <rect x="372" y="688" width="106" height="58" rx="6" fill="rgba(95,174,139,.16)" stroke="rgba(95,174,139,.35)"/>
+              <!-- здание мастерской (Broadway Locksmith) -->
+              <rect x="290" y="300" width="61" height="34" fill="#2a1a1d" stroke="#e8262f" stroke-width="1.4"/>
+              <!-- здание на углу Бродвея и E Denny Way -->
+              <rect x="195" y="394" width="46" height="191" fill="#131a21" stroke="rgba(255,255,255,.12)"/>
+              <!-- линия лайт-рейла под Бродвеем и станция -->
+              <path d="M173 351V611" stroke="#5aa7d6" stroke-width="3" stroke-dasharray="7 6" opacity=".75"/>
+              <rect x="165" y="372" width="16" height="218" rx="3" fill="rgba(90,167,214,.2)" stroke="#5aa7d6" stroke-width="1.2"/>
+              <rect x="188" y="334" width="9" height="9" fill="#5aa7d6"/>
+              <rect x="294" y="622" width="9" height="9" fill="#5aa7d6"/>
+            </g>
+          </defs>
+
+          <use href="#mapbase"/>
+
+          <!-- координатная сетка -->
+          <g stroke="rgba(255,255,255,.04)" stroke-width="1">
+            <path d="M0 111H810M0 334H810M0 556H810M150 0V845M300 0V845M450 0V845M600 0V845M750 0V845"/>
+          </g>
+          <g class="m-tick">
+            <text x="6" y="107">47.6210° с. ш.</text><text x="6" y="330">47.6200°</text><text x="6" y="552">47.6190°</text>
+            <text x="304" y="14">122.3200° з. д.</text><text x="454" y="14">122.3190°</text><text x="604" y="14">122.3180°</text><text x="754" y="14">122.3170°</text>
+          </g>
+
+          <!-- подписи улиц -->
+          <g class="m-av" text-anchor="middle">
+            <text transform="translate(177 215) rotate(-90)">БРОДВЕЙ</text>
+            <text transform="translate(372 215) rotate(-90)">10-Я АВЕНЮ ИСТ</text>
+            <text transform="translate(568 215) rotate(-90)">11-Я АВЕНЮ ИСТ</text>
+            <text transform="translate(768 215) rotate(-90)">12-Я АВЕНЮ ИСТ</text>
+            <text transform="translate(289 770) rotate(-90)">NAGLE PL</text>
+          </g>
+          <g class="m-st" text-anchor="middle">
+            <text x="490" y="95">E THOMAS ST</text>
+            <text x="500" y="355">E JOHN ST</text>
+            <text x="70" y="355">E JOHN ST</text>
+            <text x="490" y="615">E DENNY WAY</text>
+            <text x="70" y="615">E DENNY WAY</text>
+          </g>
+          <text x="425" y="762" text-anchor="middle" class="m-park">CAL ANDERSON PARK</text>
+          <text x="425" y="777" text-anchor="middle" class="m-tick">ПАРК · 7,4 АКРА</text>
+          <text transform="translate(157 478) rotate(-90)" text-anchor="middle" class="m-rail">СТАНЦИЯ CAPITOL HILL</text>
+
+          <!-- масштаб и север -->
+          <g stroke="#8491a0" stroke-width="1.5"><path d="M24 34H224M24 28V40M224 28V40M124 30V38"/></g>
+          <text x="24" y="24" class="m-tick">0</text><text x="204" y="24" class="m-tick">100 м</text>
+          <path d="M778 24l7 20h-14z" fill="#a9b4bf"/>
+          <text x="778" y="58" text-anchor="middle" class="m-st">С</text>
+
+          <!-- выноска: крупный план угла -->
+          <circle cx="325" cy="341" r="26" fill="none" stroke="#f0b23c" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <path d="M314 365 197 620" stroke="#f0b23c" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/>
+          <text x="150" y="603" text-anchor="middle" class="m-lens-t">КРУПНЫЙ ПЛАН УГЛА</text>
+          <g clip-path="url(#lens)">
+            <rect x="38" y="610" width="224" height="224" fill="#1a222b"/>
+            <use href="#mapbase" transform="translate(150 722) scale(2.6) translate(-325 -341)"/>
+            <!-- перила у фасада -->
+            <path d="M59 708H218" stroke="#4a5661" stroke-width="3"/>
+            <path d="M59 705H218" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+            <!-- автомат: контур на месте -->
+            <rect x="141" y="690" width="18" height="32" rx="2" fill="rgba(232,38,47,.25)" stroke="#ff6a72" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="150" y="712" text-anchor="middle" class="m-lens-b" style="font-size:11px">?</text>
+            <text x="150" y="672" text-anchor="middle" class="m-lens-t" style="fill:#e9e2d6">BROADWAY LOCKSMITH</text>
+            <text x="150" y="745" text-anchor="middle" class="m-lens-b">ЗДЕСЬ СТОЯЛ АВТОМАТ</text>
+            <text x="150" y="764" text-anchor="middle" class="m-st" style="font-size:9px">E JOHN ST</text>
+          </g>
+          <circle cx="150" cy="722" r="112" fill="none" stroke="#f0b23c" stroke-width="2"/>
+        </svg>
+
+        <label class="pin pin--1" for="pin1" style="--x:40.1%;--y:40.4%" title="Автомат" aria-label="Метка 1: автомат"><span>1</span></label>
+        <label class="pin pin--2" for="pin2" style="--x:50.6%;--y:40.6%" title="Автобусная остановка" aria-label="Метка 2: автобусная остановка"><span>2</span></label>
+        <label class="pin pin--3" for="pin3" style="--x:23.7%;--y:40%" title="Станция Capitol Hill" aria-label="Метка 3: станция Capitol Hill"><span>3</span></label>
+        <label class="pin pin--4" for="pin4" style="--x:31.5%;--y:46.4%" title="Букинист напротив" aria-label="Метка 4: букинист напротив"><span>4</span></label>
+        <label class="pin pin--5" for="pin5" style="--x:52.5%;--y:82.8%" title="Парк Кал-Андерсон" aria-label="Метка 5: парк Кал-Андерсон"><span>5</span></label>
+      </div>
+
+      <div class="mapx__panel">
+        <div class="mapx__tabs" role="group" aria-label="Места на карте">
+          <label for="pin1"><b>1</b>Автомат</label>
+          <label for="pin2"><b>2</b>Остановка</label>
+          <label for="pin3"><b>3</b>Станция</label>
+          <label for="pin4"><b>4</b>Букинист</label>
+          <label for="pin5"><b>5</b>Парк</label>
+        </div>
+
+        <article class="pcard pc--1">
+          <p class="pcard__n">Метка 01 · главное место</p>
+          <h3>Автомат</h3>
+          <p class="pcard__addr">918 E John St · северо-западный угол 10-й авеню Ист</p>
+          <p>Здесь, на тротуаре перед слесарной мастерской Broadway Locksmith, с 1990-х годов стоял автомат. Мастерская давала ему электричество; её сотрудники уверяли, что не знают владельца. Машина была прикручена к перилам — тем самым, на которых в июне 2018 года появилась записка «Went for a walk».</p>
+          <p class="pcard__meta">Расстояние от автомата: 0 м — это здесь</p>
+        </article>
+
+        <article class="pcard pc--2">
+          <p class="pcard__n">Метка 02 · июнь 2018</p>
+          <h3>Остановка и тротуар</h3>
+          <p class="pcard__addr">E John St у 10-й авеню Ист</p>
+          <p>Летом 2018 года рядом с автоматом шли работы на автобусной остановке и тротуаре. Когда работы закончились, автомата на месте не оказалось. Работы завершились в декабре 2018 года, но машина не вернулась.</p>
+          <p class="pcard__meta">Рядом с автоматом · положение метки на схеме условно</p>
+        </article>
+
+        <article class="pcard pc--3">
+          <p class="pcard__n">Метка 03 · лайт-рейл</p>
+          <h3>Станция «Capitol Hill»</h3>
+          <p class="pcard__addr">Под Бродвеем, между E John St и E Denny Way</p>
+          <p>Подземная станция, открытая в марте 2016 года. В 2015 году The Seattle Times писала, что автомат находится «в пределах слышимости» новой станции. Северный вход — на углу Бродвея и E John St, южный — у северо-западного угла парка Кал-Андерсон.</p>
+          <p class="pcard__meta">≈ 75 м к западу от автомата</p>
+        </article>
+
+        <article class="pcard pc--4">
+          <p class="pcard__n">Метка 04 · 1990–2008</p>
+          <h3>Букинист напротив</h3>
+          <p class="pcard__addr">905 E John St · южная сторона улицы</p>
+          <p>В 2002 году The Stranger описывал автомат как стоящий «напротив странно пахнущего книжного магазина». Это был букинист Twice Sold Tales, открытый здесь в 1990 году. В 2008 году здание снесли, чтобы построить станцию лайт-рейла.</p>
+          <p class="pcard__meta">Через дорогу от автомата</p>
+        </article>
+
+        <article class="pcard pc--5">
+          <p class="pcard__n">Метка 05 · парк</p>
+          <h3>Парк Кал-Андерсон</h3>
+          <p class="pcard__addr">E Denny Way · от Nagle Place до 11-й авеню</p>
+          <p>Ближайший большой парк, в двух кварталах к югу от автомата. В 2009 году Forbes назвал его одним из 12 лучших городских парков США, а в 2020 году он стал центром «Автономной зоны Капитол-Хилл» (CHAZ/CHOP).</p>
+          <p class="pcard__meta">≈ 150 м к югу от автомата</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="maplegend" aria-label="Условные обозначения">
+      <span><i class="lg-b"></i>здание Broadway Locksmith</span>
+      <span><i class="lg-r"></i>линия Link light rail и станция</span>
+      <span><i class="lg-p"></i>парк</span>
+    </div>
+    <p class="mapnote">Схема построена по данным <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (© участники OpenStreetMap, ODbL). Это не навигационная карта: масштаб и положение меток приблизительны.</p>
+
+    <details class="osm">
+      <summary>Открыть реальную карту OpenStreetMap</summary>
+      <iframe title="Карта OpenStreetMap: место автомата, 918 E John St, Сиэтл" loading="lazy"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-122.3218%2C47.6190%2C-122.3180%2C47.6210&amp;layer=mapnik&amp;marker=47.62005%2C-122.31983"></iframe>
+      <p class="osm__note">Метка — место автомата перед мастерской Broadway Locksmith. Карту можно двигать и масштабировать.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= ЛЕГЕНДЫ ================= -->
+<section class="lg" id="legends">
+  <div class="wrap">
+    <p class="kicker kicker--amber reveal">Городские легенды</p>
+    <h2 class="reveal">Двенадцать версий одного автомата</h2>
+    <p class="sec-lead reveal">За двадцать лет вокруг машины выросло столько историй, сколько она выдала банок. Мы разложили их по полкам: что подтверждают источники, что остаётся версией, а что уже опровергнуто.</p>
+
+    <input class="vh" type="radio" name="lgf" id="lg-all" aria-label="Показать все легенды" checked>
+    <input class="vh" type="radio" name="lgf" id="lg-folk" aria-label="Показать фольклор">
+    <input class="vh" type="radio" name="lgf" id="lg-theory" aria-label="Показать версии">
+    <input class="vh" type="radio" name="lgf" id="lg-ok" aria-label="Показать подтверждённые">
+    <input class="vh" type="radio" name="lgf" id="lg-no" aria-label="Показать опровергнутые">
+
+    <div class="lg__tabs" role="group" aria-label="Фильтр легенд">
+      <label for="lg-all">Все<i>12</i></label>
+      <label for="lg-folk">Фольклор<i>5</i></label>
+      <label for="lg-theory">Версии<i>5</i></label>
+      <label for="lg-ok">Подтверждено<i>1</i></label>
+      <label for="lg-no">Опровергнуто<i>1</i></label>
+    </div>
+
+    <div class="lg__grid">
+      <article class="card card--folk reveal">
+        <header><span class="card__n">№ 01</span><span class="stamp stamp--folk">Фольклор</span></header>
+        <h3>Внутри живёт дьявол</h3>
+        <p>В 2002 году The Stranger закончил заметку словами: «автомат на углу Бродвея и Джона одержим самим Сатаной». Десять лет спустя Vice выпустил статью «В Сиэтле есть автомат с привидением», а блог Coca-Cola — «Здесь обитает призрак?». Журналисты шутили, но шутка прижилась.</p>
+        <footer>The Stranger, 2002 · Vice, 2014</footer>
+      </article>
+
+      <article class="card card--folk reveal">
+        <header><span class="card__n">№ 02</span><span class="stamp stamp--folk">Фольклор</span></header>
+        <h3>Его наполняет призрак</h3>
+        <p>Никто не видел, как автомат открывают. «Никто не входит, никто не выходит» — цитировала Vice «Вилли Вонку». Управляющий мастерской Микки: «Я честно никогда не видел, чтобы его открывали. Должно быть, он приходит посреди ночи в выходной».</p>
+        <footer>Vice, 2014</footer>
+      </article>
+
+      <article class="card card--ok reveal">
+        <header><span class="card__n">№ 03</span><span class="stamp stamp--ok">Частично подтверждено</span></header>
+        <h3>Банки из прошлого</h3>
+        <p>Говорили, что автомат выдаёт Pepsi AM (1989–1990), газировку Hubba Bubba и Crystal Pepsi. Документально подтверждены другие: Mountain Dew White Out, малиновый Nestea Brisk, гавайский пунш, виноградная Fanta, Dr Pepper. В 2016 году покупатель вспоминал, что получил банку Tab.</p>
+        <footer>Vice, 2014 · The Seattle Times, 2018</footer>
+      </article>
+
+      <article class="card card--theory reveal">
+        <header><span class="card__n">№ 04</span><span class="stamp stamp--theory">Не доказано</span></header>
+        <h3>Три четвертака на дне банки</h3>
+        <p>По рассказам, к некоторым банкам снизу были приклеены три монеты по 25 центов — мгновенный возврат денег. Ни одной такой банки публично не показали.</p>
+        <footer>Рассказы очевидцев в блогах</footer>
+      </article>
+
+      <article class="card card--folk reveal">
+        <header><span class="card__n">№ 05</span><span class="stamp stamp--folk">Фольклор</span></header>
+        <h3>Он читает мысли</h3>
+        <p>Если, нажимая кнопку, загадать напиток, автомат выдаст именно его. Ни одного подтверждённого случая нет — зато каждый второй покупатель уверен, что «машина его поняла».</p>
+        <footer>Городской фольклор</footer>
+      </article>
+
+      <article class="card card--theory reveal">
+        <header><span class="card__n">№ 06</span><span class="stamp stamp--theory">Не доказано</span></header>
+        <h3>Это рекламный ход Coca-Cola</h3>
+        <p>Автомат носил брендинг Coca-Cola, но продавал Pepsi, Mountain Dew и Dr Pepper — прямых конкурентов. Ни компания, ни город не числили его своим.</p>
+        <footer>Обсуждения в соцсетях</footer>
+      </article>
+
+      <article class="card card--theory reveal">
+        <header><span class="card__n">№ 07</span><span class="stamp stamp--theory">Вероятно, не доказано</span></header>
+        <h3>За ним стоит слесарь</h3>
+        <p>Самая земная версия: автомат питался от сети мастерской, а на нём, по рассказам, висел навесной замок той модели, что продаётся в магазине. Владелец и сотрудники десять лет повторяли, что не знают, кто обслуживает машину.</p>
+        <footer>The Seattle Times, 2015 · Vice, 2014</footer>
+      </article>
+
+      <article class="card card--theory reveal">
+        <header><span class="card__n">№ 08</span><span class="stamp stamp--theory">Совпадение</span></header>
+        <h3>Его убрали из-за налога на газировку</h3>
+        <p>Цена выросла до доллара в январе 2018 года — в тот же месяц, когда Сиэтл ввёл акциз на сладкие напитки. Но исчез автомат в июне, во время работ на тротуаре, а не в день введения налога.</p>
+        <footer>The Seattle Times, 2018</footer>
+      </article>
+
+      <article class="card card--no reveal">
+        <header><span class="card__n">№ 09</span><span class="stamp stamp--no">Опровергнуто</span></header>
+        <h3>Он объявился у башни Спейс-Нидл</h3>
+        <p>5 сентября 2018 года в соцсетях появились фото автомата у Спейс-Нидл и в Олимпийском парке скульптур. The Seattle Times выяснил: на снимке виден брезент на смотровой площадке, которого в тот день не было, а цена на автомате — 75 центов вместо доллара.</p>
+        <footer>The Seattle Times, 6 сентября 2018</footer>
+      </article>
+
+      <article class="card card--theory reveal">
+        <header><span class="card__n">№ 10</span><span class="stamp stamp--theory">Не подтверждено</span></header>
+        <h3>Он переехал в Шорлайн</h3>
+        <p>В октябре 2022 года Atlas Obscura указал новый адрес: 17503 8th Ave NE, Шорлайн. К декабрю автомат исчез и оттуда, а местные жители говорили, что это другая, более новая машина с вертикальным рядом кнопок.</p>
+        <footer>Atlas Obscura · обсуждения на Reddit</footer>
+      </article>
+
+      <article class="card card--folk reveal">
+        <header><span class="card__n">№ 11</span><span class="stamp stamp--folk">Фольклор</span></header>
+        <h3>Провал в другое измерение</h3>
+        <p>«Словно он выпал из червоточины и приземлился на этом одиноком углу», — писала Vice. Энтузиасты завели для автомата статью в вики «аномальных объектов реального мира» под номером A-004.</p>
+        <footer>Vice, 2014 · фан-вики</footer>
+      </article>
+
+      <article class="card card--folk reveal">
+        <header><span class="card__n">№ 12</span><span class="stamp stamp--folk">Фольклор</span></header>
+        <h3>Он просто ушёл в отпуск</h3>
+        <p>Записка «Went for a walk» и пост «нужно найти себя» породили серию фотожаб: автомат в лесу, в Мачу-Пикчу, у скульптуры «Орёл». В июне 2024 года страница снова сообщила, что автомат «в пути».</p>
+        <footer>Страница в Facebook · Curbed, 2018</footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ФИНАЛ ================= -->
+<section class="walk">
+  <svg class="walk__rail" viewBox="0 0 1440 440" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <g stroke="#2c353e" stroke-width="9" stroke-linecap="round" fill="none">
+      <path d="M0 120H1440M0 320H1440"/>
+      <path d="M120 104V440M360 104V440M600 104V440M840 104V440M1080 104V440M1320 104V440"/>
+    </g>
+    <path d="M0 116H1440M0 316H1440" stroke="rgba(255,255,255,.08)" stroke-width="1.5"/>
+  </svg>
+  <div class="wrap walk__grid">
+    <div class="note reveal" role="img" aria-label="Записка на перилах: Went for a walk. Ушёл на прогулку.">
+      <p class="note__en" lang="en">Went for a walk.</p>
+      <p class="note__ru">Ушёл на прогулку</p>
+    </div>
+    <div class="walk__text">
+      <p class="kicker reveal">Чем всё закончилось</p>
+      <h2 class="reveal">Дело не закрыто</h2>
+      <p class="reveal">На месте автомата остались перила, тротуар и записка. Работы на остановке закончились ещё в декабре 2018 года, но машина не вернулась. В августе 2023-го сотрудник Broadway Locksmith подтвердил, что автомат с тех пор не появлялся.</p>
+      <p class="reveal">Капитол-Хилл изменился: на месте букиниста и телефонной будки — станция лайт-рейла и новые дома. Seattle Met в 2023 году задавался вопросом, достаточно ли здесь ещё «странности», чтобы держать такую загадку. Ответа нет — как нет и автомата.</p>
+      <blockquote class="reveal">«Собираюсь прогуляться, нужно найти себя. Может, даже принять душ».<cite>Страница Mystery Soda Machine в Facebook, 29 июня 2018 года</cite></blockquote>
+      <span class="stamp stamp--no reveal">Не найден</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= ПОДВАЛ ================= -->
+<footer class="foot" id="sources">
+  <div class="wrap">
+    <p class="kicker">Источники</p>
+    <h2>Откуда взяты факты</h2>
+    <ol class="src">
+      <li><span><b>Википедия (рус.)</b> — «Таинственный автомат с газировкой в Капитол-Хилл». <a href="https://ru.wikipedia.org/wiki/%D0%A2%D0%B0%D0%B8%D0%BD%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82_%D1%81_%D0%B3%D0%B0%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%BE%D0%B9_%D0%B2_%D0%9A%D0%B0%D0%BF%D0%B8%D1%82%D0%BE%D0%BB-%D0%A5%D0%B8%D0%BB%D0%BB" target="_blank" rel="noopener">Статья</a></span></li>
+      <li><span><b>Wikipedia (англ.)</b> — “Capitol Hill mystery soda machine”. <a href="https://en.wikipedia.org/wiki/Capitol_Hill_mystery_soda_machine" target="_blank" rel="noopener">Article</a></span></li>
+      <li><span><b>The Stranger</b>, 24.10.2002 — David Schmader, “Coke machine, near the corner of John &amp; Broadway”. <a href="https://www.thestranger.com/pullout/2002/10/24/12375/coke-machine-near-corner-of-john--broadway" target="_blank" rel="noopener">Статья</a></span></li>
+      <li><span><b>Vice</b>, 26.03.2014 — Hilary Pollack, “Seattle Has a Haunted Soda Machine”. <a href="https://www.vice.com/en/article/seattle-has-a-haunted-soda-machine/" target="_blank" rel="noopener">Статья</a></span></li>
+      <li><span><b>The Coca-Cola Company</b>, 14.04.2014 — Leila Olsen, “Is This Seattle Vending Machine Haunted?”. <a href="https://www.coca-colacompany.com/stories/is-this-seattle-vending-machine-haunted" target="_blank" rel="noopener">Статья</a></span></li>
+      <li><span><b>Boing Boing</b>, 13.02.2015 — “Seattle's possibly-haunted ‘mystery Coke machine’”. <a href="https://boingboing.net/2015/02/13/seattles-possibly-haunted.html" target="_blank" rel="noopener">Статья</a></span></li>
+      <li><span><b>The Seattle Times</b>, 23.08.2015 — Jessica Lee, “Capitol Hill's ‘supernatural’ pop machine stays stocked, but how?”. <a href="https://www.seattletimes.com/seattle-news/capitol-hills-magical-pop-machine-stays-stocked-and-a-mystery/" target="_blank" rel="noopener">Статья</a></span></li>
+      <li><span><b>The Seattle Times</b>, 19.01.2018 — “Even Capitol Hill's ‘mystery’ pop machine had to raise prices”. <a href="https://www.seattletimes.com/seattle-news/nothing-off-limits-even-capitol-hills-mystery-pop-machine-had-to-raise-prices-to-keep-up-with-seattle/" target="_blank" rel="noopener">Статья</a></span></li>
+      <li><span><b>The Seattle Times</b>, 30.06.2018 — Paige Cornwell, “Where did it go? Capitol Hill's mystery soda machine disappears”. <a href="https://www.seattletimes.com/seattle-news/where-did-it-go-capitol-hills-mystery-soda-machine-disappears/" target="_blank" rel="noopener">Статья</a></span></li>
+      <li><span><b>The Seattle Times</b>, 06.09.2018 — Asia Fields, “Debunked: Mystery coke machine selfie near Space Needle is a hoax”. <a href="https://www.seattletimes.com/seattle-news/debunked-mystery-coke-machine-selfie-near-space-needle-is-a-hoax/" target="_blank" rel="noopener">Статья</a></span></li>
+      <li><span><b>Seattle Met</b>, 28.08.2023 — Allison Williams, “Whatever happened to Capitol Hill's mystery Coke machine?”. <a href="https://www.seattlemet.com/news-and-city-life/2023/08/whatever-happened-capitol-hill-mystery-coke-machine" target="_blank" rel="noopener">Статья</a></span></li>
+      <li><span><b>Atlas Obscura</b> — “Mystery Soda Machine in Seattle” (запись закрыта, история обновлений сохранена). <a href="https://www.atlasobscura.com/places/mystery-soda-machine" target="_blank" rel="noopener">Запись</a></span></li>
+      <li><span><b>Capitol Hill Seattle Blog</b>, май 2014 — снимок людей у открытого автомата. <a href="http://www.capitolhillseattle.com/2014/05/spoiler-alert-mystery-of-the-capitol-hill-mystery-coke-machines-mysteries-revealed/" target="_blank" rel="noopener">Заметка</a></span></li>
+      <li><span><b>Страница Mystery Soda Machine</b> в Facebook. <a href="https://www.facebook.com/Mystery-Soda-Machine-184905308242525" target="_blank" rel="noopener">Страница</a></span></li>
+    </ol>
+
+    <div class="foot__meta">
+      <div>
+        <p>Фотографии автомата: Another Believer / Wikimedia Commons, лицензия <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Схема карты построена по данным OpenStreetMap, © участники OpenStreetMap, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">ODbL</a>.</p>
+        <p>Иллюстрация автомата в первом экране — стилизованная реконструкция, а не точная копия. «Coca-Cola» — товарный знак The Coca-Cola Company; сайт не связан с компанией и носит справочный характер.</p>
+      </div>
+      <div>
+        <p><span class="foot__badge">Чистый HTML + CSS</span></p>
+        <p>На этой странице нет JavaScript. Автомат, карта и фильтр легенд работают на radio-кнопках и CSS-селекторе <code>:checked</code>.</p>
+      </div>
+    </div>
+    <p class="foot__copy">Справочный сайт об объекте «Таинственный автомат с газировкой в Капитол-Хилл» · Сиэтл, штат Вашингтон, США</p>
+  </div>
+</footer>
+
+</body>
+</html>
